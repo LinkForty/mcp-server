@@ -56,7 +56,9 @@ No local installation required — just a URL and your API key.
 
 1. Open **Settings → Connectors** and choose **Add custom connector**.
 2. Enter the URL `https://mcp.linkforty.com/mcp`.
-3. Add an `Authorization` header with the value `Bearer dl_your_api_key_here`.
+3. If the dialog has an **API key** sign-in option, choose it, enter `dl_your_api_key_here` (without `Bearer`), and send it as `Authorization: Bearer`. Otherwise, add a request header named `Authorization` with the value `Bearer dl_your_api_key_here`.
+
+On Team and Enterprise plans, an Owner adds the connector under **Organization settings → Connectors**, and everyone in the organization shares its API key and LinkForty workspace.
 
 **Cursor** — add to `~/.cursor/mcp.json`, then restart Cursor:
 
