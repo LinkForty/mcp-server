@@ -52,13 +52,20 @@ The AI calls the appropriate LinkForty API behind the scenes and returns structu
 
 No local installation required — just a URL and your API key.
 
-**Claude Desktop** — edit your `claude_desktop_config.json`:
+**Claude Desktop** — add it as a custom connector (Claude Desktop's config file runs local servers only; for that, see Option B):
+
+1. Open **Settings → Connectors** and choose **Add custom connector**.
+2. Enter the URL `https://mcp.linkforty.com/mcp`.
+3. If the dialog has an **API key** sign-in option, choose it, enter `dl_your_api_key_here` (without `Bearer`), and send it as `Authorization: Bearer`. Otherwise, add a request header named `Authorization` with the value `Bearer dl_your_api_key_here`.
+
+On Team and Enterprise plans, an Owner adds the connector under **Organization settings → Connectors**, and everyone in the organization shares its API key and LinkForty workspace.
+
+**Cursor** — add to `~/.cursor/mcp.json`, then restart Cursor:
 
 ```json
 {
   "mcpServers": {
     "linkforty": {
-      "type": "http",
       "url": "https://mcp.linkforty.com/mcp",
       "headers": {
         "Authorization": "Bearer dl_your_api_key_here"
@@ -68,24 +75,10 @@ No local installation required — just a URL and your API key.
 }
 ```
 
-**Cursor** — add to **Cursor → Settings → MCP Servers**:
-
-```json
-{
-  "linkforty": {
-    "type": "http",
-    "url": "https://mcp.linkforty.com/mcp",
-    "headers": {
-      "Authorization": "Bearer dl_your_api_key_here"
-    }
-  }
-}
-```
-
 **Claude Code**:
 
 ```bash
-claude mcp add linkforty --transport http --url https://mcp.linkforty.com/mcp --header "Authorization: Bearer dl_your_api_key_here"
+claude mcp add --transport http linkforty https://mcp.linkforty.com/mcp --header "Authorization: Bearer dl_your_api_key_here"
 ```
 
 #### Option B: stdio transport (local)
@@ -108,15 +101,17 @@ Runs the MCP server as a local subprocess. Requires Node.js 18+.
 }
 ```
 
-**Cursor** — add to **Cursor → Settings → MCP Servers**:
+**Cursor** — add to `~/.cursor/mcp.json`, then restart Cursor:
 
 ```json
 {
-  "linkforty": {
-    "command": "npx",
-    "args": ["-y", "@linkforty/mcp-server"],
-    "env": {
-      "LINKFORTY_API_KEY": "dl_your_api_key_here"
+  "mcpServers": {
+    "linkforty": {
+      "command": "npx",
+      "args": ["-y", "@linkforty/mcp-server"],
+      "env": {
+        "LINKFORTY_API_KEY": "dl_your_api_key_here"
+      }
     }
   }
 }
